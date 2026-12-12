@@ -19,14 +19,14 @@
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#15110f);--ink:light-dark(#1d1916,#f3eee9);--mute:light-dark(#6b625b,#a99d94);
---card:light-dark(#f5f1ed,#211b18);--line:light-dark(#e2dad3,#3a322c);--band:#2b1d22;--hot:#ff4a1c;--cool:#3b7fe0;
+--card:light-dark(#f5f1ed,#211b18);--line:light-dark(#e2dad3,#3a322c);--band:#2b1d22;--hot:#ff4a1c;
 --ok:light-dark(#1f8a4c,#4cc283);--err:light-dark(#c2261b,#ff8a73);--errbg:light-dark(#ffe6df,#3a1b13)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
-h1,h2,.big,.tv input{font-family:"Red Hat Display",system-ui,sans-serif}
+h1,h2,.val,.gh b{font-family:"Red Hat Display",system-ui,sans-serif}
 .band{padding:clamp(20px,3vw,36px) max(4vw,16px,env(safe-area-inset-right,0px)) clamp(28px,4vw,48px) max(4vw,16px,env(safe-area-inset-left,0px))}
 .wrap{max-width:1240px;margin:0 auto}
 .top{background:var(--band);color:#fff;padding-top:calc(clamp(20px,3vw,36px) + env(safe-area-inset-top,0px));padding-bottom:22px}
@@ -44,53 +44,43 @@ button.ghost{background:transparent;color:inherit;border:1.5px solid var(--line)
 .presets button{background:#ffffff14;border:1.5px solid #ffffff33}
 .note{color:var(--mute);margin:0 0 16px;font-size:15px}
 .banner{background:var(--errbg);padding:12px 16px;border-radius:12px;margin:0 0 16px}
-.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,272px),1fr));gap:16px}
-.room{background:var(--card);border-radius:20px;padding:18px 18px 12px;display:flex;flex-direction:column}
-.rh{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.room h2{margin:0;font-size:22px;line-height:1.15;font-weight:700;overflow-wrap:anywhere}
-.chip{background:var(--hot);color:#fff;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;flex:none}
-.st{margin:2px 0 0;color:var(--mute);font-size:14px;display:flex;align-items:center;gap:6px}
+.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;align-items:start}
+.group{background:var(--card);border-radius:20px;padding:4px 16px 6px}
+.gh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 0 8px;border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}
+.gh b{font-size:15px;color:var(--ink)}
+.gh span{display:flex;align-items:center;gap:6px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--mute);flex:none}.dot.on{background:var(--ok)}
-.dial{width:100%;max-width:230px;margin:8px auto 0;display:block}
-.trk,.val{fill:none;stroke-width:14;stroke-linecap:round}.trk{stroke:var(--line)}
-.cur{fill:var(--card);stroke:var(--ink);stroke-width:3}
-.big{font-size:44px;font-weight:700;fill:var(--ink);text-anchor:middle}
-.lbl{font-size:13px;fill:var(--mute);text-anchor:middle}
-.off .dial{opacity:.4}
-.set{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:-8px}
-.pm{width:52px;height:52px;padding:0;border-radius:50%;background:var(--bg);color:var(--ink);font-size:28px;line-height:1;border:1.5px solid var(--line)}
-.tv{display:flex;flex-direction:column;align-items:center;font-size:13px;color:var(--mute)}
-.tv input{width:5ch;font-size:30px;font-weight:700;text-align:center;border:0;background:transparent;color:var(--ink);padding:0;min-height:44px;-moz-appearance:textfield;appearance:textfield}
-.tv input::-webkit-inner-spin-button,.tv input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-.msg{min-height:1.5em;margin:8px 0 0;font-size:14px;color:var(--mute);text-align:center}
+.room{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.room:last-child{border-bottom:0}
+.room h2{margin:0;font-size:17px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.msg{margin:2px 0 0;font-size:13px;color:var(--mute);min-height:1.2em}
 .msg.err{color:var(--err)}
-details{margin-top:6px;border-top:1px solid var(--line)}
-summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:14px;font-weight:600;color:var(--mute)}
-dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:2px 0 10px;font-size:14px}
-dt{color:var(--mute)}dd{margin:0;font-weight:600;overflow-wrap:anywhere}
-.fn{margin-top:8px}.fn label{display:block;font-size:14px;font-weight:600;margin-bottom:2px}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-input,select{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
-.row input{flex:1 1 140px}
-.hint{font-size:14px;color:var(--mute);margin:6px 0 0}
-code{font-size:.92em;background:var(--card);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
-.toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:6px 6px 6px 18px;border-radius:14px;display:flex;gap:10px;align-items:center;width:max-content;max-width:calc(100% - 32px);box-shadow:0 8px 30px #0004}
+.ctl{display:flex;align-items:center;gap:4px}
+.pm{width:44px;height:44px;padding:0;border-radius:50%;background:var(--bg);color:var(--ink);font-size:24px;line-height:1;border:1.5px solid var(--line);flex:none}
+.val{width:3.4ch;font-size:23px;font-weight:700;text-align:right;border:0;background:transparent;color:var(--ink);padding:0;min-height:44px;border-radius:8px}
+.deg{font:700 23px "Red Hat Display",system-ui,sans-serif;margin-right:4px}
+.off .val{color:var(--mute);text-align:center;width:4.1ch}.off .deg{display:none}
+.room.busy .val,.room.busy .deg{color:var(--hot)}
+.room.dim{opacity:.55}
+.toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:6px 6px 6px 18px;border-radius:14px;display:flex;gap:10px;align-items:center;width:max-content;max-width:calc(100% - 32px);min-height:56px;box-shadow:0 8px 30px #0004}
 .toast button{background:transparent;color:var(--hot)}
-dialog{width:min(700px,calc(100% - 24px));max-height:calc(100% - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));border:0;border-radius:20px;padding:0;background:var(--bg);color:var(--ink)}
+dialog{width:min(640px,calc(100% - 24px));max-height:calc(100% - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));border:0;border-radius:20px;padding:0;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:#000a}
 form{padding:22px 22px 0}
 form h2{margin:0 0 4px;font-size:30px;line-height:1.05}
-form h3{margin:26px 0 0;font-size:20px}
+form h3{margin:24px 0 0;font-size:20px}
 form label{display:block;font-size:14px;font-weight:600;margin:14px 0 4px}
+input,select{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
 form input:not([type=checkbox]),form select{width:100%}
-.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:0 12px}
-.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 12px}
-fieldset{border:1.5px solid var(--line);border-radius:14px;margin:14px 0 0;padding:2px 14px 10px}
+.row{display:flex;gap:8px;align-items:center}
+.row input{flex:1 1 140px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 12px}
+.hint{font-size:14px;color:var(--mute);margin:6px 0 0}
+code{font-size:.92em;background:var(--card);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+fieldset{border:1.5px solid var(--line);border-radius:14px;margin:12px 0 0;padding:4px 14px 8px}
 legend{font-weight:700;padding:0 6px}
-form label.ck{display:flex;align-items:center;gap:8px;font-weight:500;margin:10px 0 0;min-height:44px;flex:none}
+form label.ck{display:flex;align-items:center;gap:10px;font-weight:500;margin:0;min-height:44px}
 .ck input{width:22px;height:22px;min-height:0;padding:0;margin:0;flex:none;accent-color:var(--hot)}
-.rm{background:none;color:var(--err);padding:0 8px;margin-left:auto}
-.add{margin-top:14px}.add select{flex:1 1 180px;width:auto!important}
 .foot{display:flex;justify-content:flex-end;gap:10px;position:sticky;bottom:0;background:var(--bg);padding:14px 0 22px;margin-top:10px}
 @media(prefers-reduced-motion:no-preference){button{transition:filter .15s}button:hover:not(:disabled){filter:brightness(1.08)}}
 </style>
@@ -108,8 +98,9 @@ form label.ck{display:flex;align-items:center;gap:8px;font-weight:500;margin:10p
 <main class="band">
   <div class="wrap">
     <p id="banner" class="banner" hidden></p>
-    <p id="demo-note" class="note" hidden>Sample rooms. Add your Particle access token in Settings to see and control your own Photons.</p>
-    <div id="rooms" class="rooms"></div>
+    <p id="demo-note" class="note" hidden>Sample Photons. Add your Particle access token in Settings to see and change your own rooms.</p>
+    <p id="help" class="note"></p>
+    <div id="groups" class="groups"></div>
   </div>
 </main>
 <div id="toast" class="toast" role="status" hidden><span id="toast-msg"></span><button id="undo">Undo</button></div>
@@ -118,22 +109,19 @@ form label.ck{display:flex;align-items:center;gap:8px;font-weight:500;margin:10p
   <form id="sf">
     <h2>Settings</h2>
     <label for="s-token">Particle access token</label>
-    <div class="row"><input id="s-token" type="password" autocomplete="off" spellcheck="false" placeholder="Leave empty for sample rooms"><button type="button" id="s-show" class="ghost">Show</button></div>
-    <p class="hint">Kept only in this browser and sent only to api.particle.io. Create one with <code>particle token create</code> in the Particle CLI.</p>
-    <div class="g4">
-      <div><label for="s-unit">Unit</label><select id="s-unit"><option>°C</option><option>°F</option></select></div>
-      <div><label for="s-step">Step per tap</label><input id="s-step" type="number" step="0.1" min="0.1" inputmode="decimal"></div>
-      <div><label for="s-min">Lowest target</label><input id="s-min" type="number" step="0.5" inputmode="decimal"></div>
-      <div><label for="s-max">Highest target</label><input id="s-max" type="number" step="0.5" inputmode="decimal"></div>
+    <div class="row"><input id="s-token" type="password" autocomplete="off" spellcheck="false" placeholder="Leave empty for sample Photons"><button type="button" id="s-show" class="ghost">Show</button></div>
+    <p class="hint">Kept only on this device and sent only to api.particle.io. Create one on a computer with <code>particle token create</code>.</p>
+    <div class="g3">
+      <div><label for="s-step">Step per tap</label><select id="s-step"><option value="0.1">0.1°</option><option value="0.5">0.5°</option><option value="1">1°</option></select></div>
+      <div><label for="s-min">Lowest temperature when on</label><input id="s-min" type="text" inputmode="decimal"></div>
+      <div><label for="s-auto">Refresh every (seconds, 0 = off)</label><input id="s-auto" type="text" inputmode="numeric"></div>
     </div>
-    <div class="g2">
-      <div><label for="s-presets">Presets for every room</label><input id="s-presets" placeholder="Away 16, Night 18, Comfort 21"></div>
-      <div><label for="s-auto">Refresh every (seconds, 0 = off)</label><input id="s-auto" type="number" min="0" step="10" inputmode="numeric"></div>
-    </div>
-    <h3>Rooms</h3>
-    <p class="hint">For each room, choose the Particle variables that hold the room and target temperature, and the function that sets the target. In the argument, <code>{v}</code> becomes the new value, so <code>{v}</code> sends <code>21.5</code> and <code>bath,{v}</code> sends <code>bath,21.5</code>.</p>
+    <label for="s-presets">Presets</label>
+    <input id="s-presets" placeholder="Away 16, Night 18, Comfort 21">
+    <p class="hint">A preset changes every room that is on. Rooms that are off stay off.</p>
+    <h3>Rooms to show</h3>
+    <p class="hint">Rooms come from each Photon's variables named <code>D0 …</code> to <code>D3 …</code>. Ones named N/A are left out.</p>
     <div id="s-rooms"></div>
-    <div class="row add"><select id="s-adddev" aria-label="Photon for the new room"></select><button type="button" id="s-add" class="ghost">Add room</button></div>
     <div class="foot"><button type="button" id="s-cancel" class="ghost">Cancel</button><button type="submit">Save</button></div>
   </form>
 </dialog>
@@ -142,29 +130,27 @@ form label.ck{display:flex;align-items:center;gap:8px;font-weight:500;margin:10p
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY='house-heating-v1';
-const DEF={token:'',unit:'°C',step:0.5,min:5,max:28,auto:60,presets:'Away 16, Night 18, Comfort 21',real:{rooms:[],seen:[]},last:{}};
+const KEY='house-heating-v2',MAX=25.5;
+const DEF={token:'',step:0.5,min:10,auto:60,presets:'Away 16, Night 18, Comfort 21',hidden:{},lastOn:{}};
 let S={...DEF};
-try{S={...DEF,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+try{
+  const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+  const v1=JSON.parse(localStorage.getItem('house-heating-v1')||'{}');
+  S={...DEF,...(saved||{token:v1.token||''})};
+}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const demoCtx={rooms:[],seen:[]};
-const ctx=()=>S.token?S.real:demoCtx;
-const R=()=>ctx().rooms;
-const room=k=>R().find(r=>r.k===k);
-let devs=[],P={},opened=new Set(),draft=[],lastLoad=0,busy=false,deferred=false,toastT,undoList=null;
+let devs=[],P={},chain={},lastLoad=0,busy=false,deferred=false,toastT,undoList=null;
 const byId=id=>devs.find(d=>d.id===id);
-const newKey=()=>'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const rooms=()=>devs.flatMap(d=>d.rooms);
+const room=k=>rooms().find(r=>r.k===k);
 
-/* numbers */
-const dec=()=>{const s=String(S.step);return s.includes('.')?s.split('.')[1].length:0};
-const fmt=v=>(+v).toFixed(dec());
+/* numbers: the Photons store tenths of a degree, 0 = off */
 const num=x=>typeof x==='number'?x:(typeof x==='string'&&x.trim()!==''&&!isNaN(+x)?+x:null);
-const clamp=v=>+Math.min(S.max,Math.max(S.min,Math.round(v/S.step)*S.step)).toFixed(dec());
-const pretty=n=>{const s=String(n).replace(/[-_]+/g,' ').trim();return s.charAt(0).toUpperCase()+s.slice(1)};
-const heatOn=x=>typeof x==='number'?x>0:x===true||/^(true|on|heating|yes|1)$/i.test(String(x??''));
-const show=x=>x===undefined?'…':typeof x==='number'?String(+x.toFixed(3)):String(x);
+const tenth=v=>Math.round(v*10)/10;
+const fmt=v=>(+v).toFixed(1);
+const clampOn=v=>tenth(Math.min(MAX,Math.max(S.min,v)));
 const ago=t=>{const m=Math.round((Date.now()-new Date(t))/6e4);return m<2?'just now':m<60?m+' min ago':m<2880?Math.round(m/60)+' h ago':Math.round(m/1440)+' days ago'};
-const curTarget=r=>{const d=byId(r.dev);return num(d?.vals[r.tgt])??S.last[r.k]??null};
+const target=r=>P[r.k]?P[r.k].v:r.t;
 
 /* Particle Cloud API */
 const real={
@@ -182,58 +168,49 @@ const real={
   async call(id,f,arg){return (await real.req('/devices/'+encodeURIComponent(id)+'/'+encodeURIComponent(f),arg)).return_value}
 };
 
-/* sample house, used while no token is set */
+/* sample Photons that behave like the real ones: digitalwrite picks the room, analogwrite A4 sets tenths */
 const demo={
-  d:[['living-room',20.6,21],['kitchen',19.8,20],['bedroom',18.1,18.5],['kids-room',20.9,20.5],['bathroom',22.4,23],['office',17.2,19,false]].map(([n,t,s,on=true],i)=>({id:'demo'+i,name:n,online:on,last_heard:new Date(Date.now()-(on?6e4:5*36e5)).toISOString(),v:{temperature:t,setpoint:s,hysteresis:0.3,heating:t<s-0.3,humidity:44+i*3}})),
+  d:[
+    {id:'demo-a',name:'PhotonA',online:true,v:{'D0 Living room':20.5,'D1 Kitchen':19,'D2 Bedroom':17.5,'D3 N/A':0}},
+    {id:'demo-b',name:'PhotonB',online:true,v:{'D0 Bathroom':22,'D1 Office':0,'D2 Hallway':16,'D3 Guest room':0}},
+    {id:'demo-c',name:'MeterMonitor',online:true,v:{}}
+  ].map(d=>({...d,sel:-1,last_heard:new Date(Date.now()-6e4).toISOString()})),
   wait:()=>new Promise(r=>setTimeout(r,120+Math.random()*260)),
   dev(id){const d=demo.d.find(x=>x.id===id);if(!d.online)throw new Error('Photon is offline');return d},
-  async list(){await demo.wait();return demo.d.map(({v,...d})=>d)},
-  async info(id){await demo.wait();demo.dev(id);return {variables:{temperature:'double',setpoint:'double',heating:'bool',humidity:'double',hysteresis:'double'},functions:['setTemp','setHyst']}},
-  async read(id,k){await demo.wait();const v=demo.dev(id).v;
-    if(k==='temperature'){v.temperature=+(v.temperature+Math.max(-.3,Math.min(.3,(v.setpoint-v.temperature)*.3))).toFixed(1);v.heating=v.temperature<v.setpoint-v.hysteresis}
-    if(!(k in v))throw new Error('Variable not found');return v[k]},
-  async call(id,f,arg){await demo.wait();const v=demo.dev(id).v,n=parseFloat(arg);if(isNaN(n))return -1;
-    if(f==='setTemp'){v.setpoint=n;v.heating=v.temperature<n-v.hysteresis;return 1}
-    if(f==='setHyst'){v.hysteresis=n;return 1}return -1}
+  async list(){await demo.wait();return demo.d.map(({v,sel,...d})=>d)},
+  async info(id){await demo.wait();const d=demo.dev(id);return {variables:Object.fromEntries(Object.keys(d.v).map(k=>[k,'double'])),functions:['digitalread','digitalwrite','analogread','analogwrite']}},
+  async read(id,k){await demo.wait();const d=demo.dev(id);if(!(k in d.v))throw new Error('Variable not found');return d.v[k]},
+  async call(id,f,arg){await demo.wait();const d=demo.dev(id),[pin,val]=String(arg).split(',');
+    if(f==='digitalwrite'){const n=+pin.slice(1);if(pin[0]!=='D'||!(n>=0&&n<=7))return -1;d.sel=n;return 1}
+    if(f==='analogwrite'){if(pin!=='A4'||d.sel<0)return -1;const k=Object.keys(d.v).find(x=>x.startsWith('D'+d.sel+' '));if(k)d.v[k]=Math.max(0,Math.min(255,+val))/10;return 1}
+    return -1}
 };
 const be=()=>S.token?real:demo;
 
-/* guess which variable/function does what, from its name */
-const pick=(names,good,bad)=>names.find(n=>good.test(n)&&!(bad&&bad.test(n)))||'';
-function guess(d){
-  const v=Object.keys(d.vars||{}),f=d.fns||[];
-  const tgt=pick(v,/set|target|goal|soll|want|desired/i,/hyst/i);
-  const rest=v.filter(n=>n!==tgt);
-  const cur=pick(rest,/^(t|temp|temperature|ist|current|actual)$/i)||pick(rest,/temp|ist|current|actual/i,/set|target|soll|hyst/i);
-  const fn=pick(f,/temp|target|point|soll/i,/hyst/i)||pick(f,/set/i,/hyst/i);
-  const heat=pick(v,/heat|heiz|valve|relay|burner|on$|state/i,/set|target|temp/i);
-  return {cur,tgt,fn,heat};
+/* rooms are variables named "D0 Name" … "D3 Name" */
+function parseRooms(d,old){
+  return Object.keys(d.vars||{}).map(v=>{
+    const m=v.match(/^D([0-3])\s+(.+)$/);if(!m||/^n\s*\/?\s*a$/i.test(m[2].trim()))return null;
+    const k=d.id+':'+m[1],o=old?.rooms.find(r=>r.k===k);
+    return {k,dev:d.id,n:+m[1],v,name:m[2].trim(),t:o?.t??null,err:''};
+  }).filter(Boolean).sort((a,b)=>a.n-b.n);
 }
-
-/* loading */
-async function readVar(d,k){try{d.vals[k]=await be().read(d.id,k)}catch(e){d.err=k+': '+e.message}}
-async function readRoom(r){const d=byId(r.dev);if(!d||!d.online)return;await Promise.all([...new Set([r.cur,r.tgt,r.heat].filter(Boolean))].map(k=>readVar(d,k)))}
-async function readAll(d){if(!d?.online||!d.vars)return;await Promise.all(Object.keys(d.vars).map(k=>readVar(d,k)))}
+async function readRoom(r){try{r.t=num(await be().read(r.dev,r.v));r.err=''}catch(e){r.err=e.message}}
 
 async function load(full){
   if(busy)return;busy=true;$('#status').textContent='Updating…';
-  const b=be(),c=ctx();
+  const b=be();
   try{
     const list=await b.list();
-    devs=await Promise.all(list.map(async x=>{
+    const next=await Promise.all(list.map(async x=>{
       const o=byId(x.id);
-      const d={vals:{},...o,id:x.id,name:x.name||x.id,online:!!(x.online??x.connected),heard:x.last_heard,err:''};
-      if(d.online&&(full||!d.vars||!o?.online)){try{const i=await b.info(x.id);d.vars=i.variables||{};d.fns=i.functions||[]}catch(e){d.err=e.message}}
+      const d={id:x.id,name:x.name||x.id,online:!!(x.online??x.connected),heard:x.last_heard,vars:o?.vars,rooms:[],err:''};
+      if(d.online&&(full||!d.vars)){try{d.vars=(await b.info(x.id)).variables||{}}catch(e){d.err=e.message}}
+      d.rooms=parseRooms(d,o);
       return d;
     }));
-    devs.sort((x,y)=>x.name.localeCompare(y.name));
-    for(const d of devs){
-      if(!c.seen.includes(d.id)){c.seen.push(d.id);c.rooms.push({k:newKey(),dev:d.id,name:pretty(d.name),arg:'{v}',hide:false,auto:true,...guess(d)})}
-      for(const r of c.rooms)if(r.dev===d.id&&r.auto&&d.vars&&!r.cur&&!r.tgt&&!r.fn)Object.assign(r,guess(d));
-    }
-    if(S.token)save();
-    await Promise.all(c.rooms.map(readRoom));
-    await Promise.all(devs.filter(d=>c.rooms.some(r=>r.dev===d.id&&opened.has(r.k))).map(readAll));
+    devs=next.filter(d=>d.rooms.length).sort((x,y)=>x.name.localeCompare(y.name));
+    await Promise.all(devs.filter(d=>d.online).flatMap(d=>d.rooms.filter(r=>!P[r.k]).map(readRoom)));
     banner('');
   }catch(e){
     banner(e.status===401?'Particle did not accept the access token. Check it in Settings.':'Could not reach Particle: '+e.message);
@@ -241,156 +218,126 @@ async function load(full){
   lastLoad=Date.now();busy=false;render();
 }
 
-/* drawing: the target arc is orange while the room is below target, blue once it is at or above */
-function dial(cur,tgt,name){
-  const a0=150,a1=390,ang=v=>a0+(a1-a0)*Math.max(0,Math.min(1,(v-S.min)/(S.max-S.min)));
-  const pt=a=>{const r=a*Math.PI/180;return [(100+80*Math.cos(r)).toFixed(1),(100+80*Math.sin(r)).toFixed(1)]};
-  const arc=(s,e)=>{const p=pt(s),q=pt(e);return `M${p[0]} ${p[1]}A80 80 0 ${e-s>180?1:0} 1 ${q[0]} ${q[1]}`};
-  const label=`${name}: ${cur==null?'no reading':cur.toFixed(1)+'° now'}${tgt==null?'':', target '+fmt(tgt)+'°'}`;
-  let s=`<svg class="dial" viewBox="0 0 200 160" role="img" aria-label="${esc(label)}"><path class="trk" d="${arc(a0,a1)}"/>`;
-  if(tgt!=null&&ang(tgt)>a0+.5)s+=`<path class="val" stroke="${cur!=null&&cur>=tgt?'var(--cool)':'var(--hot)'}" d="${arc(a0,ang(tgt))}"/>`;
-  if(cur!=null){const p=pt(ang(cur));s+=`<circle class="cur" cx="${p[0]}" cy="${p[1]}" r="8"/>`}
-  s+=`<text class="big" x="100" y="108">${cur==null?'–':cur.toFixed(1)+'°'}</text><text class="lbl" x="100" y="132">${cur==null?'no reading':'in the room'}</text>`;
-  return s+'</svg>';
-}
-function allVals(d,k){
-  if(!d.online)return '<p class="hint">Offline.</p>';
-  const vs=Object.keys(d.vars||{}),fs=d.fns||[];
-  return (vs.length?`<dl>${vs.map(n=>`<dt>${esc(n)}</dt><dd>${esc(show(d.vals[n]))}</dd>`).join('')}</dl>`:'<p class="hint">No variables.</p>')
-    +fs.map((f,i)=>`<div class="fn"><label for="fn-${esc(k)}-${i}">${esc(f)}</label><div class="row"><input id="fn-${esc(k)}-${i}" placeholder="Argument" spellcheck="false"><button class="ghost" data-a="call" data-f="${esc(f)}">Call</button></div></div>`).join('')
-    +(d.fnMsg?`<p class="msg">${esc(d.fnMsg)}</p>`:'');
-}
-function card(r){
-  const d=byId(r.dev),k=esc(r.k),p=P[r.k],on=!!d?.online;
-  const cur=num(d?.vals[r.cur]),tgt=p?p.v:curTarget(r);
-  const heat=on&&r.heat&&heatOn(d.vals[r.heat]);
-  const st=!d?(lastLoad?'Not found in this Particle account':'Loading…'):on?'Online':'Offline'+(d.heard?' · last seen '+ago(d.heard):'');
+/* drawing */
+function row(r,d){
+  const p=P[r.k],t=target(r),on=d.online,off=t===0;
   let msg='',cls='';
   if(p?.err){msg=p.err;cls=' err'}
-  else if(p?.sending)msg=`Sending ${fmt(p.v)}° to ${d?.name||'the Photon'}…`;
+  else if(p?.sending)msg=t===0?'Switching off…':'Sending to the Photon…';
   else if(p)msg='Sending in a moment…';
-  else if(d?.err){msg=d.err;cls=' err'}
-  else if(on&&!r.fn)msg='Pick the function that sets the target in Settings.';
-  const dis=on&&r.fn?'':' disabled';
-  return `<article class="room${on?'':' off'}" data-k="${k}">
-<div class="rh"><h2>${esc(r.name)}</h2>${heat?'<span class="chip">Heating</span>':''}</div>
-<p class="st"><span class="dot${on?' on':''}"></span>${esc(st)}</p>
-${dial(cur,tgt,r.name)}
-<div class="set"><button class="pm" data-a="dn" aria-label="Lower ${esc(r.name)} target"${dis}>−</button>
-<label class="tv" for="t-${k}">Target ${esc(S.unit)}<input id="t-${k}" data-a="in" type="text" inputmode="decimal" autocomplete="off" value="${tgt==null?'':fmt(tgt)}"${dis}></label>
-<button class="pm" data-a="up" aria-label="Raise ${esc(r.name)} target"${dis}>+</button></div>
-<p class="msg${cls}">${esc(msg)}</p>
-${d?`<details data-a="all"${opened.has(r.k)?' open':''}><summary>All values on ${esc(d.name)}</summary>${opened.has(r.k)?allVals(d,r.k):''}</details>`:''}
-</article>`;
+  else if(r.err){msg=r.err;cls=' err'}
+  else if(t==null&&on)msg='No reading yet';
+  const dn=!on||off||t==null?' disabled':'',up=!on||(t!=null&&t>=MAX)?' disabled':'';
+  return `<div class="room${off?' off':''}${p&&!p.err?' busy':''}${on?'':' dim'}" data-k="${esc(r.k)}">
+<div><h2>${esc(r.name)}</h2><p class="msg${cls}">${esc(msg)}</p></div>
+<div class="ctl"><button class="pm" data-a="dn" aria-label="Lower ${esc(r.name)}"${dn}>−</button>
+<input class="val" id="v-${esc(r.k.replace(':','-'))}" data-a="in" aria-label="${esc(r.name)} target in °C" inputmode="decimal" autocomplete="off" value="${t==null?'':off?'Off':fmt(t)}"${on?'':' disabled'}><span class="deg" aria-hidden="true">°</span>
+<button class="pm" data-a="up" aria-label="Raise ${esc(r.name)}"${up}>+</button></div></div>`;
 }
-const presets=()=>S.presets.split(/[,;\n]/).map(s=>s.trim().match(/^(.*?)\s*(-?\d+(?:[.,]\d+)?)\s*°?$/)).filter(Boolean).map(m=>({n:m[1]||'Set',v:+m[2].replace(',','.')}));
+function group(d){
+  const rs=d.rooms.filter(r=>!S.hidden[r.k]);if(!rs.length)return '';
+  const st=d.online?'Online':'Offline'+(d.heard?' · last seen '+ago(d.heard):'');
+  return `<section class="group"><div class="gh"><b>${esc(d.name)}</b><span><span class="dot${d.online?' on':''}"></span>${esc(st)}</span></div>${rs.map(r=>row(r,d)).join('')}</section>`;
+}
+const presets=()=>S.presets.split(/[,;\n]/).map(s=>s.trim().match(/^(.*?)\s*(\d+(?:[.,]\d+)?)\s*°?$/)).filter(Boolean).map(m=>({n:m[1]||'Set',v:+m[2].replace(',','.')}));
 const typing=el=>{const a=document.activeElement;return a?.tagName==='INPUT'&&el.contains(a)};
 function render(){
-  const rs=R().filter(r=>!r.hide),on=rs.filter(r=>byId(r.dev)?.online).length;
-  $('#status').textContent=busy?'Updating…':lastLoad?`${rs.length} rooms · ${on} online · updated ${new Date(lastLoad).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}`:'Connecting…';
+  const rs=rooms().filter(r=>!S.hidden[r.k]),onN=rs.filter(r=>target(r)>0).length;
+  $('#status').textContent=busy?'Updating…':lastLoad?`${rs.length} rooms · ${onN} on · updated ${new Date(lastLoad).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}`:'Connecting…';
   $('#demo-note').hidden=!!S.token;
+  $('#help').textContent=`Lower a room below ${+fmt(S.min)}° to switch it off. Press + on an off room to switch it back on.`;
   const ps=presets();
-  $('#presets').innerHTML=ps.length?'<span>Every room</span>'+ps.map((p,i)=>`<button data-i="${i}">${esc(p.n)} ${esc(+fmt(p.v))}°</button>`).join(''):'';
-  if(typing($('#rooms'))){deferred=true;return}
+  $('#presets').innerHTML=ps.length?'<span>Rooms that are on</span>'+ps.map((p,i)=>`<button data-i="${i}">${esc(p.n)} ${esc(+fmt(clampOn(p.v)))}°</button>`).join(''):'';
+  if(typing($('#groups'))){deferred=true;return}
   deferred=false;
-  $('#rooms').innerHTML=rs.map(card).join('')||`<p class="note">${lastLoad?'No rooms yet. Photons in your Particle account appear here, or add rooms in Settings.':'Loading rooms…'}</p>`;
+  $('#groups').innerHTML=devs.map(group).join('')||`<p class="note">${lastLoad?'No rooms found. Rooms appear when a Photon has variables named D0 … to D3 ….':'Loading rooms…'}</p>`;
 }
-function renderCard(k){
+function renderRow(k){
   const el=document.querySelector(`.room[data-k="${k}"]`),r=room(k);
   if(!el||!r)return render();
   if(typing(el)){deferred=true;return}
   const a=document.activeElement,keep=el.contains(a)?a.dataset.a:null;
-  el.outerHTML=card(r);
-  if(keep)document.querySelector(`.room[data-k="${k}"] [data-a="${keep}"]`)?.focus();
+  el.outerHTML=row(r,byId(r.dev));
+  if(keep)document.querySelector(`.room[data-k="${k}"] [data-a="${keep}"]:not(:disabled)`)?.focus();
+  const rs=rooms().filter(x=>!S.hidden[x.k]);
+  if(lastLoad&&!busy)$('#status').textContent=`${rs.length} rooms · ${rs.filter(x=>target(x)>0).length} on · updated ${new Date(lastLoad).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}`;
 }
-const renderDev=id=>R().filter(r=>r.dev===id).forEach(r=>renderCard(r.k));
 function banner(t){$('#banner').textContent=t;$('#banner').hidden=!t}
 function toast(m,undo){
   $('#toast-msg').textContent=m;undoList=undo?.length?undo:null;$('#undo').hidden=!undoList;
   $('#toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>$('#toast').hidden=true,8000);
 }
+const label=(r,v)=>v===0?`${r.name} switched off`:`${r.name} set to ${fmt(v)}°`;
 
-/* changing targets */
-function queue(k,v,delay=900){
-  const p=P[k]||(P[k]={from:curTarget(room(k)),seq:0});
-  p.v=v;p.err='';p.seq++;clearTimeout(p.t);p.t=setTimeout(()=>send(k),delay);
-  renderCard(k);
+/* sending: per Photon, one room at a time — choose the room pin, then write A4, then read back */
+function onDevice(id,fn){const c=(chain[id]||Promise.resolve()).then(fn);chain[id]=c.catch(()=>{});return c}
+async function setRoom(r,v){
+  const b=be();
+  const a=await b.call(r.dev,'digitalwrite',`D${r.n},HIGH`);
+  if(a!==1)throw new Error(`Choosing ${r.name} failed (Photon answered ${a}).`);
+  const c=await b.call(r.dev,'analogwrite',`A4,${Math.round(v*10)}`);
+  if(c!==1)throw new Error(`Setting the value failed (Photon answered ${c}).`);
+  const got=num(await b.read(r.dev,r.v)),cur=room(r.k);
+  if(cur&&got!=null)cur.t=got;
+  if(got==null||Math.abs(got-v)>.05)throw new Error(`The Photon reports ${got==null?'no value':got===0?'off':fmt(got)+'°'} instead of ${v===0?'off':fmt(v)+'°'}.`);
+  return got;
 }
-function nudge(k,dir){
-  const r=room(k),d=byId(r.dev);
-  const base=P[k]?.v??curTarget(r)??num(d?.vals[r.cur])??(S.min+S.max)/2;
-  queue(k,clamp(base+dir*S.step));
+function queue(k,v,delay=900){
+  const p=P[k]||(P[k]={from:room(k).t,seq:0});
+  p.v=v;p.err='';p.seq++;clearTimeout(p.t);p.t=setTimeout(()=>send(k),delay);
+  renderRow(k);
 }
 async function send(k){
   const p=P[k],r=room(k);if(!p||!r)return false;
-  const v=p.v,seq=p.seq;
-  if(!r.fn){p.err='Pick the function that sets the target in Settings.';renderCard(k);return false}
-  p.sending=true;renderCard(k);
+  const v=p.v,seq=p.seq;p.sending=true;renderRow(k);
   try{
-    const rv=await be().call(r.dev,r.fn,(r.arg||'{v}').split('{v}').join(fmt(v)));
-    if(typeof rv==='number'&&rv<0)throw new Error(`${r.fn} answered ${rv}: the Photon refused ${fmt(v)}°.`);
-    S.last[k]=v;save();
-    const d=byId(r.dev);if(d&&r.tgt)d.vals[r.tgt]=v;
-    setTimeout(()=>{if(!P[k])readRoom(r).then(()=>renderCard(k))},3000);
+    await onDevice(r.dev,()=>setRoom(r,v));
+    if(v>0){S.lastOn[k]=v;save()}
     if(P[k]===p&&p.seq===seq){
       delete P[k];
-      if(!p.quiet)toast(`${r.name} set to ${fmt(v)}°`,p.from!=null&&p.from!==v?[{k,v:p.from}]:null);
+      if(!p.quiet)toast(label(r,v),p.from!=null&&p.from!==v?[{k,v:p.from}]:null);
     }else p.sending=false;
-    renderCard(k);return true;
-  }catch(e){p.sending=false;p.err=e.message;renderCard(k);return false}
+    renderRow(k);return true;
+  }catch(e){p.sending=false;p.err=e.message;renderRow(k);return false}
 }
 async function sendMany(list){
-  for(const x of list)P[x.k]={from:curTarget(room(x.k)),v:x.v,seq:1,quiet:true};
-  list.forEach(x=>renderCard(x.k));
-  const froms=Object.fromEntries(list.map(x=>[x.k,P[x.k].from]));
+  const froms={};
+  for(const x of list){froms[x.k]=room(x.k).t;clearTimeout(P[x.k]?.t);P[x.k]={from:froms[x.k],v:x.v,seq:1,quiet:true};renderRow(x.k)}
   const res=await Promise.all(list.map(x=>send(x.k)));
   return {ok:list.filter((x,i)=>res[i]),froms};
 }
-async function preset(p){
-  const rs=R().filter(r=>!r.hide&&r.fn&&byId(r.dev)?.online);
-  if(!rs.length)return toast('No online rooms to set.');
-  const v=clamp(p.v);
-  const {ok,froms}=await sendMany(rs.map(r=>({k:r.k,v})));
-  toast(`${p.n} ${fmt(v)}° sent to ${ok.length} of ${rs.length} rooms`,ok.filter(x=>froms[x.k]!=null&&froms[x.k]!==v).map(x=>({k:x.k,v:froms[x.k]})));
+function nudge(k,dir){
+  const r=room(k);let t=target(r);
+  if(dir>0)t=!t?clampOn(S.lastOn[k]||Math.max(S.min,18)):Math.min(MAX,tenth(Math.round((t+S.step)/S.step)*S.step));
+  else{if(!t)return;t=tenth(Math.round((t-S.step)/S.step)*S.step);if(t<S.min)t=0}
+  queue(k,t);
 }
-async function callFn(k,b){
-  const r=room(k),d=byId(r.dev),f=b.dataset.f,arg=b.closest('.fn').querySelector('input').value;
-  b.disabled=true;
-  try{const rv=await be().call(d.id,f,arg);d.fnMsg=`${f}("${arg}") answered ${rv}`;await readAll(d)}
-  catch(e){d.fnMsg=`${f} failed: ${e.message}`}
-  renderDev(d.id);
+async function preset(p){
+  const all=rooms().filter(r=>!S.hidden[r.k]&&byId(r.dev)?.online);
+  const rs=all.filter(r=>target(r)>0),off=all.length-rs.length;
+  if(!rs.length)return toast('No rooms are on, so the preset changed nothing.');
+  const v=clampOn(p.v);
+  toast(`Sending ${p.n} ${fmt(v)}° to ${rs.length} rooms…`);
+  const {ok,froms}=await sendMany(rs.map(r=>({k:r.k,v})));
+  toast(`${p.n} ${fmt(v)}° set in ${ok.length} of ${rs.length} rooms${off?` · ${off} off rooms left off`:''}`,ok.filter(x=>froms[x.k]!=null&&froms[x.k]!==v).map(x=>({k:x.k,v:froms[x.k]})));
 }
 
 /* events */
-const rooms=$('#rooms');
-rooms.addEventListener('click',e=>{
+const G=$('#groups');
+G.addEventListener('click',e=>{
   const b=e.target.closest('button[data-a]');if(!b)return;
-  const k=b.closest('.room').dataset.k;
-  if(b.dataset.a==='up'||b.dataset.a==='dn')nudge(k,b.dataset.a==='up'?1:-1);
-  else if(b.dataset.a==='call')callFn(k,b);
+  nudge(b.closest('.room').dataset.k,b.dataset.a==='up'?1:-1);
 });
-rooms.addEventListener('change',e=>{
+G.addEventListener('focusin',e=>{if(e.target.dataset.a==='in')e.target.select()});
+G.addEventListener('change',e=>{
   if(e.target.dataset.a!=='in')return;
-  const v=num(e.target.value.replace(',','.'));if(v==null)return;
-  queue(e.target.closest('.room').dataset.k,clamp(v),300);
+  const k=e.target.closest('.room').dataset.k,s=e.target.value.trim().replace(',','.').replace('°','');
+  const v=/^off$/i.test(s)?0:num(s);
+  if(v==null){renderRow(k);return}
+  queue(k,v<=0?0:clampOn(v),300);
 });
-rooms.addEventListener('keydown',e=>{
-  if(e.key!=='Enter')return;
-  const f=e.target.closest('.fn');
-  if(f){e.preventDefault();e.target.blur();f.querySelector('button').click()}
-  else if(e.target.dataset.a==='in')e.target.blur();
-});
-rooms.addEventListener('toggle',e=>{
-  const t=e.target;if(t.dataset?.a!=='all')return;
-  const k=t.closest('.room').dataset.k;
-  if(!t.open){opened.delete(k);return}
-  if(opened.has(k))return;
-  opened.add(k);
-  const d=byId(room(k).dev);
-  t.insertAdjacentHTML('beforeend','<p class="hint">Reading values…</p>');
-  readAll(d).then(()=>renderDev(d.id));
-},true);
-rooms.addEventListener('focusout',()=>{if(deferred)setTimeout(()=>{if(!typing(rooms))render()},0)});
+G.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.a==='in')e.target.blur()});
+G.addEventListener('focusout',()=>{if(deferred)setTimeout(()=>{if(!typing(G))render()},0)});
 $('#presets').addEventListener('click',e=>{const b=e.target.closest('button');if(b)preset(presets()[+b.dataset.i])});
 $('#refresh').addEventListener('click',()=>load(true));
 $('#undo').addEventListener('click',async()=>{
@@ -400,55 +347,31 @@ $('#undo').addEventListener('click',async()=>{
 });
 
 /* settings */
-const opts=(list,sel)=>'<option value="">None</option>'+[...new Set([...list,sel].filter(Boolean))].map(n=>`<option value="${esc(n)}"${n===sel?' selected':''}>${esc(n)}</option>`).join('');
-function roomSet(r){
-  const d=byId(r.dev),v=Object.keys(d?.vars||{}),f=d?.fns||[],k=esc(r.k);
-  return `<fieldset class="rset" data-k="${k}"><legend>${esc(d?d.name:'Unknown Photon')}${d&&!d.online?' (offline)':''}</legend><div class="g2">
-<div><label for="n-${k}">Room name</label><input id="n-${k}" data-f="name" value="${esc(r.name)}"></div>
-<div><label for="c-${k}">Room temperature variable</label><select id="c-${k}" data-f="cur">${opts(v,r.cur)}</select></div>
-<div><label for="g-${k}">Target temperature variable</label><select id="g-${k}" data-f="tgt">${opts(v,r.tgt)}</select></div>
-<div><label for="h-${k}">Heating on/off variable</label><select id="h-${k}" data-f="heat">${opts(v,r.heat)}</select></div>
-<div><label for="fs-${k}">Function that sets the target</label><select id="fs-${k}" data-f="fn">${opts(f,r.fn)}</select></div>
-<div><label for="a-${k}">Argument sent</label><input id="a-${k}" data-f="arg" value="${esc(r.arg||'{v}')}" spellcheck="false"></div>
-</div><div class="row"><label class="ck"><input type="checkbox" data-f="hide"${r.hide?' checked':''}> Hide this room</label><button type="button" class="rm">Remove</button></div></fieldset>`;
-}
 function openSettings(){
-  draft=[];
   $('#s-token').value=S.token;$('#s-token').type='password';$('#s-show').textContent='Show';
-  $('#s-unit').value=S.unit;$('#s-step').value=S.step;$('#s-min').value=S.min;$('#s-max').value=S.max;$('#s-auto').value=S.auto;$('#s-presets').value=S.presets;
-  $('#s-rooms').innerHTML=R().map(roomSet).join('')||'<p class="hint">No rooms yet.</p>';
-  $('#s-adddev').innerHTML=devs.map(d=>`<option value="${esc(d.id)}">${esc(d.name)}</option>`).join('');
-  $('#s-add').disabled=!devs.length;
+  $('#s-step').value=String(S.step);$('#s-min').value=S.min;$('#s-auto').value=S.auto;$('#s-presets').value=S.presets;
+  $('#s-rooms').innerHTML=devs.map(d=>`<fieldset><legend>${esc(d.name)}</legend>${d.rooms.map(r=>`<label class="ck"><input type="checkbox" data-k="${esc(r.k)}"${S.hidden[r.k]?'':' checked'}> ${esc(r.name)}</label>`).join('')}</fieldset>`).join('')||'<p class="hint">No rooms loaded yet.</p>';
   $('#dlg').showModal();
 }
 $('#open-settings').addEventListener('click',openSettings);
 $('#s-cancel').addEventListener('click',()=>$('#dlg').close());
 $('#s-show').addEventListener('click',()=>{const t=$('#s-token'),h=t.type==='password';t.type=h?'text':'password';$('#s-show').textContent=h?'Hide':'Show'});
-$('#s-rooms').addEventListener('click',e=>{if(e.target.classList.contains('rm'))e.target.closest('fieldset').remove()});
-$('#s-add').addEventListener('click',()=>{
-  const d=byId($('#s-adddev').value);if(!d)return;
-  const r={k:newKey(),dev:d.id,name:pretty(d.name),arg:'{v}',hide:false,auto:false,...guess(d)};
-  draft.push(r);$('#s-rooms .hint')?.remove();$('#s-rooms').insertAdjacentHTML('beforeend',roomSet(r));
-});
 $('#sf').addEventListener('submit',e=>{
   e.preventDefault();
-  const n=(id,def)=>{const x=num($(id).value.replace(',','.'));return x==null?def:x};
-  const all=[...R(),...draft];
-  const list=$$('.rset').map(fs=>{
-    const b=all.find(r=>r.k===fs.dataset.k),g=f=>fs.querySelector(`[data-f="${f}"]`);
-    return {...b,name:g('name').value.trim()||b.name,cur:g('cur').value,tgt:g('tgt').value,heat:g('heat').value,fn:g('fn').value,arg:g('arg').value.trim()||'{v}',hide:g('hide').checked,auto:false};
-  });
-  ctx().rooms.splice(0,Infinity,...list);
-  S.unit=$('#s-unit').value;S.step=Math.max(.01,n('#s-step',.5));S.min=n('#s-min',5);S.max=n('#s-max',28);
-  if(S.max<=S.min)S.max=S.min+1;
-  S.auto=Math.max(0,n('#s-auto',60));S.presets=$('#s-presets').value;
+  const n=(id,def)=>{const x=num($(id).value.trim().replace(',','.'));return x==null?def:x};
+  S.step=+$('#s-step').value||.5;
+  S.min=tenth(Math.min(MAX,Math.max(1,n('#s-min',10))));
+  S.auto=Math.max(0,n('#s-auto',60));
+  S.presets=$('#s-presets').value;
+  for(const c of $$('#s-rooms input[data-k]')){if(c.checked)delete S.hidden[c.dataset.k];else S.hidden[c.dataset.k]=true}
   const tok=$('#s-token').value.trim(),changed=tok!==S.token;
-  if(changed){if(tok&&S.token)S.real={rooms:[],seen:[]};S.token=tok;devs=[];P={};opened.clear();lastLoad=0}
-  draft=[];save();$('#dlg').close();render();
+  if(changed){S.token=tok;devs=[];P={};chain={};lastLoad=0}
+  save();$('#dlg').close();render();
   if(changed)load(true);
 });
 
-setInterval(()=>{if(S.auto>0&&!busy&&lastLoad&&document.visibilityState==='visible'&&!$('#dlg').open&&Date.now()-lastLoad>S.auto*1000)load(false)},5000);
+setInterval(()=>{if(S.auto>0&&!busy&&lastLoad&&!Object.keys(P).length&&document.visibilityState==='visible'&&!$('#dlg').open&&Date.now()-lastLoad>S.auto*1000)load(false)},5000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&lastLoad&&Date.now()-lastLoad>15000&&!busy)load(false)});
 render();load(true);
 }
 </script>
